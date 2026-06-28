@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Результати — Airsoft Picker{% endblock %}
+
+{% block content %}
+  <section class="empty-state page-enter">
+    <p>Спочатку пройди квіз, щоб отримати рекомендації.</p>
+    <a href="{% url 'quiz' %}" class="subtle-link">Пройти квіз</a>
+  </section>
+{% endblock %}

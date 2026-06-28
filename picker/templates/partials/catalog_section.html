@@ -1,0 +1,36 @@
+<section {% if section_id %}id="{{ section_id }}"{% endif %} class="catalog-section page-enter">
+  <div class="page-heading">
+    {% if heading_level == "h1" %}
+      <h1>Каталог приводів</h1>
+    {% else %}
+      <h2>Каталог приводів</h2>
+    {% endif %}
+    <p>Обери тип або роль — знайди привід, що підходить тобі.</p>
+  </div>
+
+  <div class="filter-stack" aria-label="Фільтри каталогу">
+    <div class="filter-group">
+      {% for option in type_filters %}
+        <a href="{{ option.url }}" class="filter-link {% if option.active %}is-active{% endif %}">
+          {{ option.label }}
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="filter-group">
+      {% for option in role_filters %}
+        <a href="{{ option.url }}" class="filter-link {% if option.active %}is-active{% endif %}">
+          {{ option.label }}
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="product-grid">
+    {% for product in products %}
+      {% include "partials/product_card.html" %}
+    {% empty %}
+      <p class="empty-message">Нічого не знайдено. Спробуйте інші фільтри.</p>
+    {% endfor %}
+  </div>
+</section>

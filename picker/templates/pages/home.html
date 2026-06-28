@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Airsoft Picker — Підбір страйкбольного приводу{% endblock %}
+{% block description %}Пройди квіз і отримай рекомендації страйкбольних приводів. Без покупок — лише експертний підбір.{% endblock %}
+
+{% block content %}
+  <section class="hero page-enter">
+    <p class="eyebrow">Страйкбольний підбірник</p>
+    <h1 class="hero__title">
+      Знайди свій<br><span>ідеальний привід</span>
+    </h1>
+    <p class="hero__lead">
+      Пройди короткий квіз — отримай 3 персональні рекомендації.
+      Без покупок на сайті. Жива консультація в Telegram.
+    </p>
+    <div class="hero__actions">
+      <a href="{% url 'quiz' %}" class="button button--primary button--large" style="color: white">Пройти опитування</a>
+    </div>
+  </section>
+
+  {% include "partials/catalog_section.html" with section_id="catalog" heading_level="h2" %}
+{% endblock %}

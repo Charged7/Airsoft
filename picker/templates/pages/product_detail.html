@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} — Airsoft Picker{% endblock %}
+{% block description %}{{ product.summary }}{% endblock %}
+
+{% block content %}
+  <article class="product-detail page-enter">
+    <a href="{% url 'catalog' %}" class="back-link">&larr; Назад до каталогу</a>
+
+    <div class="product-detail__grid">
+      <div class="product-detail__media">
+        {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-detail__image">
+        {% else %}
+          <div class="image-placeholder image-placeholder--large">&#9876;</div>
+        {% endif %}
+      </div>
+
+      <div class="product-detail__content">
+        <div class="product-detail__heading">
+          <h1>{{ product.name }}</h1>
+          <span class="type-badge">{{ product.type }}</span>
+        </div>
+        <p class="product-detail__description">{{ product.description }}</p>
+        <div class="product-detail__cta">
+          {% include "partials/telegram_cta.html" with telegram_text="Цікавить "|add:product.name|add:". Хочу консультацію." %}
+        </div>
+
+        <section class="panel">
+          <h2>Характеристики</h2>
+          {% for key, value in product.scores.items %}
+            <div class="score-row">
+              <span>{{ key }}</span>
+              <strong>{{ value }}/5</strong>
+            </div>
+          {% empty %}
+            <p class="muted-text">Характеристики ще не заповнені.</p>
+          {% endfor %}
+        </section>
+      </div>
+    </div>
+
+    <div class="detail-lists">
+      {% include "partials/list_section.html" with title="Плюси" items=product.pros tone="positive" %}
+      {% include "partials/list_section.html" with title="Мінуси" items=product.cons tone="negative" %}
+      {% include "partials/list_section.html" with title="Підходить" items=product.best_for tone="positive" %}
+      {% include "partials/list_section.html" with title="Не підходить" items=product.not_for tone="negative" %}
+    </div>
+
+    {% if product.extra_gear %}
+      <section class="panel product-detail__gear">
+        <h2>Рекомендована додаткова екіпіровка</h2>
+        <p>{{ product.extra_gear|join:" · " }}</p>
+      </section>
+    {% endif %}
+  </article>
+{% endblock %}

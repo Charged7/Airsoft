@@ -1,0 +1,26 @@
+<a href="{% url 'product-detail' product.slug %}" class="product-card-link">
+  <article class="product-card">
+    {% if product.image %}
+      <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-card__image">
+    {% else %}
+      <div class="image-placeholder">&#9876;</div>
+    {% endif %}
+
+    <div class="product-card__header">
+      <h3>{{ product.name }}</h3>
+      <span class="type-badge">{{ product.type }}</span>
+    </div>
+    <p>{{ product.summary }}</p>
+
+    {% if show_match %}
+      <div class="match-meter">
+        <div class="match-meter__track">
+          <div class="match-meter__fill" style="width: {{ match_percent }}%"></div>
+        </div>
+        <span>{{ match_percent }}%</span>
+      </div>
+    {% endif %}
+
+    <span class="product-card__link-text">Детальніше</span>
+  </article>
+</a>

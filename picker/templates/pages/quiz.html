@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Квіз підбору — Airsoft Picker{% endblock %}
+
+{% block content %}
+  <section class="quiz-page page-enter">
+    <div class="page-heading page-heading--center">
+      <p class="eyebrow">Квіз підбору</p>
+      <h1>Відповідай на питання — отримай top-3</h1>
+      <p>Форма рендериться Django templates, а результат рахується на сервері.</p>
+    </div>
+
+    {% if has_errors %}
+      <div class="alert alert--error">
+        Перевір відповіді: треба обрати варіант у кожному питанні.
+      </div>
+    {% endif %}
+
+    <form method="post" class="quiz-form">
+      {% csrf_token %}
+      {% for question in questions %}
+        <fieldset class="question-card">
+          <legend>
+            <span>{{ forloop.counter }}.</span> {{ question.question }}
+          </legend>
+
+          {% if question.error %}
+            <p class="field-error">{{ question.error }}</p>
+          {% endif %}
+
+          <div class="option-grid">
+            {% for option in question.options %}
+              <label class="quiz-option">
+                <input type="radio" name="{{ question.id }}" value="{{ option.value }}" {% if option.selected %}checked{% endif %} required>
+                <span>{{ option.label }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+      {% endfor %}
+
+      <div class="form-actions">
+        <button type="submit" class="button button--primary button--large">Отримати результат</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}
